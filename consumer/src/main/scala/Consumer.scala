@@ -5,10 +5,10 @@ import opensearch4s.{Index, Update}
 import opensearch4s.circe.CirceCodec
 import opensearch4s.json.{JsonCodec, RawJson}
 import opensearch4s.testkit.{Answer, FakeBackend}
-import opensearch4s.cats.OpenSearchClientResource
+import opensearch4s.runtime.cats.OpenSearchClientResource
 import opensearch4s.aws.{AwsCredentials, AwsService, AwsSigV4}
 
-import opensearch4s.cats.CatsInstances.given
+import opensearch4s.runtime.cats.CatsInstances.given
 
 enum Cover derives JsonCodec:
   case Paper

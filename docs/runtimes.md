@@ -40,8 +40,8 @@ cats-effect that also streams:
 ```scala
 import fs2.Stream
 
-import opensearch4s.cats.CatsStream
-import opensearch4s.cats.CatsInstances.given
+import opensearch4s.runtime.cats.CatsStream
+import opensearch4s.runtime.cats.CatsInstances.given
 
 final class BookRepository[F[_]: Async](client: OpenSearchClient[F, CatsStream[F]]):
   private val books = client.index(Books)

@@ -11,7 +11,7 @@ import opensearch4s.it.Shelf.{display, loud, mouse, quiet}
 import opensearch4s.Catalogue.{Makers, Product, Products, Reviews}
 import opensearch4s.{OpenSearchError, Query, Script, Sku, Sort, SortMode, Update}
 
-import opensearch4s.cats.CatsInstances.given
+import opensearch4s.runtime.cats.CatsInstances.given
 
 object SearchItSpec:
   final case class Card(title: String, price: BigDecimal)

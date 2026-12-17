@@ -20,8 +20,8 @@ object DocSnippets {
       |import cats.syntax.all.*
       |
       |import opensearch4s.OpenSearchClient
-      |import opensearch4s.cats.{CatsStream, OpenSearchClientResource}
-      |import opensearch4s.cats.CatsInstances.given
+      |import opensearch4s.runtime.cats.{CatsStream, OpenSearchClientResource}
+      |import opensearch4s.runtime.cats.CatsInstances.given
       |
       |""".stripMargin
 

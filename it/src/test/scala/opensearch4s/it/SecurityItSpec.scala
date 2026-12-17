@@ -15,10 +15,10 @@ import org.testcontainers.containers.wait.strategy.Wait
 import opensearch4s.json.RawJson
 import opensearch4s.Catalogue.Products
 import opensearch4s.http.{HttpMethod, HttpRequest, RetryPolicy}
-import opensearch4s.cats.{CatsStream, OpenSearchClientResource}
+import opensearch4s.runtime.cats.{CatsStream, OpenSearchClientResource}
 import opensearch4s.{BulkCommand, ClientSettings, OpenSearchClient, OpenSearchError, OpenSearchTls, Query, Refresh}
 
-import opensearch4s.cats.CatsInstances.given
+import opensearch4s.runtime.cats.CatsInstances.given
 
 final class SecurityItSpec extends AsyncWordSpec, AsyncIOSpec, Matchers, BeforeAndAfterAll:
   import SecurityItSpec.*

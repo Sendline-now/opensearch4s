@@ -8,7 +8,7 @@ import org.scalatest.wordspec.AsyncWordSpec
 import org.scalatest.matchers.should.Matchers
 import cats.effect.testing.scalatest.AsyncIOSpec
 
-import opensearch4s.cats.{CatsStream, OpenSearchClientResource}
+import opensearch4s.runtime.cats.{CatsStream, OpenSearchClientResource}
 import opensearch4s.{IndexDefinition, OpenSearchClient, OpenSearchIndex, Refresh}
 
 abstract class OpenSearchItSpec extends AsyncWordSpec, AsyncIOSpec, Matchers, BeforeAndAfterAll:

@@ -5,7 +5,7 @@ import cats.effect.IO
 import opensearch4s.json.{JsonCodec, RawJson}
 import opensearch4s.{Index, IndexSettings, OpenSearchError, Query, Update}
 
-import opensearch4s.cats.CatsInstances.given
+import opensearch4s.runtime.cats.CatsInstances.given
 
 object PartialItSpec:
   final case class Item(id: Int, kind: String) derives JsonCodec

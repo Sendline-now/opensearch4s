@@ -27,7 +27,7 @@ filters.
 
 `postFilter` narrows the hits after the aggregations have been counted, which is what a page with facets needs.
 
-`stream` needs the givens of your runtime, such as `opensearch4s.cats.CatsInstances.given`.
+`stream` needs the givens of your runtime, such as `opensearch4s.runtime.cats.CatsInstances.given`.
 
 ## Sorting
 

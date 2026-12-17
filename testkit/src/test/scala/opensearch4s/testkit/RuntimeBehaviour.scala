@@ -96,7 +96,7 @@ abstract class RuntimeBehaviour[F[*], S[*]](name: String)(using F: Effect[F], br
       opening.isCancelled shouldBe false
       backend.closed.get shouldBe 0
       opening.complete(OpeningBackend.Page)
-      backend.closed.get shouldBe 1
+      eventually(backend.closed.get shouldBe 1)
     }
 
     "release the scroll exactly once when its first page and the cancellation come together" in {

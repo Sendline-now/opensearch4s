@@ -45,7 +45,7 @@ private[opensearch4s] final class JdkHttpBackend(settings: ClientSettings) exten
     pending.add(answer): Unit
     answer.whenComplete((_, _) => pending.remove(answer): Unit): Unit
     answer.orTimeout(request.timeout.getOrElse(settings.requestTimeout).toNanos, TimeUnit.NANOSECONDS): Unit
-    turns.start(answer)
+    turns.start(answer, request.isUrgent)
     answer
   end send
 
@@ -81,21 +81,23 @@ private[opensearch4s] object JdkHttpBackend:
   end Answer
 
   final class Turns(limit: Int):
+    private val urgent  = ConcurrentLinkedQueue[Answer]()
     private val waiting = ConcurrentLinkedQueue[Answer]()
     private val taken   = AtomicInteger(0)
     private val rounds  = AtomicInteger(0)
 
     @volatile private var closed = false
 
-    def start(answer: Answer): Unit =
+    def start(answer: Answer, isUrgent: Boolean): Unit =
       if closed
       then answer.completeExceptionally(IllegalStateException("the client is closed")): Unit
       else
-        waiting.add(answer): Unit
+        (if isUrgent then urgent else waiting).add(answer): Unit
         proceed()
 
     def close(): Unit =
       closed = true
+      urgent.clear()
       waiting.clear()
 
     private def proceed(): Unit =
@@ -110,9 +112,9 @@ private[opensearch4s] object JdkHttpBackend:
     end proceed
 
     private def startWaiting(): Unit =
-      while !closed && taken.get < limit && !waiting.isEmpty
+      while !closed && taken.get < limit && !(urgent.isEmpty && waiting.isEmpty)
       do
-        val next = waiting.poll()
+        val next = Option(urgent.poll()).getOrElse(waiting.poll())
 
         if next != null && !next.isDone
         then

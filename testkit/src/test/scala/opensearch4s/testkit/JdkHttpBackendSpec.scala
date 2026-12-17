@@ -2,7 +2,7 @@ package opensearch4s.testkit
 
 import java.net.{InetAddress, ServerSocket, URI}
 import java.util.concurrent.atomic.{AtomicInteger, AtomicReference}
-import java.util.concurrent.{CountDownLatch, ExecutionException, Executors, TimeUnit, TimeoutException}
+import java.util.concurrent.{ConcurrentLinkedQueue, CountDownLatch, ExecutionException, Executors, TimeUnit, TimeoutException}
 
 import scala.util.Using
 import scala.concurrent.duration.{DurationInt, DurationLong, FiniteDuration}
@@ -183,6 +183,30 @@ final class JdkHttpBackendSpec extends AnyWordSpec, Matchers:
 
         backend.close()
         an[Exception] should be thrownBy send(server.address).get(5, TimeUnit.SECONDS)
+      }
+    }
+
+    "close a scroll before the requests that were already waiting for their turn" in {
+      val first = CountDownLatch(1)
+      val seen  = ConcurrentLinkedQueue[String]()
+
+      serving { exchange =>
+        seen.add(exchange.getRequestURI.getPath): Unit
+        if exchange.getRequestURI.getPath == "/first" then first.await(10, TimeUnit.SECONDS): Unit
+        exchange.sendResponseHeaders(200, -1)
+        exchange.close()
+      } { address =>
+        val backend = HttpBackend.jdk(ClientSettings.of(address).withMaxConcurrentRequests(1))
+
+        def send(request: HttpRequest) = backend.send(URI.create(address), request, Vector.empty)
+
+        val before  = List("first", "second", "third").map(path => send(HttpRequest(HttpMethod.Get, path)))
+        val closing = send(HttpRequest(HttpMethod.Delete, "_search", "scroll").urgent)
+
+        first.countDown()
+        (closing :: before).foreach(_.get(10, TimeUnit.SECONDS).status shouldBe 200)
+        seen.asScala.toList shouldBe List("/first", "/_search/scroll", "/second", "/third")
+        backend.close()
       }
     }
 

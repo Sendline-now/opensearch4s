@@ -224,13 +224,9 @@ lazy val benchmarks = project
   .settings(
     name := "opensearch4s-benchmarks",
     Jmh / dependencyClasspath += Attributed.blank((Compile / packageBin).value),
-    libraryDependencies ++= Seq(
-      Dependencies.Benchmarks.elastic4sCore,
-      Dependencies.Benchmarks.elastic4sCirce,
-      Dependencies.Json.circeGeneric,
-    ),
+    libraryDependencies ++= Dependencies.Benchmarks.all ++ Seq(Dependencies.Json.circeGeneric, Dependencies.Json.circeParser, Dependencies.Json.jsoniterMacros),
   )
-  .dependsOn(core, circe, testkit % "compile->test")
+  .dependsOn(core, circe, zioJson, cats, zio, kyo, rapid)
 
 lazy val it = project
   .in(file("it"))

@@ -20,7 +20,10 @@ object Dependencies {
 
     val rapid = "2.10.0"
 
-    val elastic4s = "9.5.2"
+    val elastic4s       = "9.5.2"
+    val opensearchJava  = "3.11.0"
+    val jackson         = "2.22.4"
+    val reactiveStreams = "1.0.4"
 
     val testcontainers = "2.0.5"
 
@@ -67,8 +70,14 @@ object Dependencies {
   }
 
   object Benchmarks {
-    val elastic4sCore  = "nl.gn0s1s" %% "elastic4s-core"       % Versions.elastic4s
-    val elastic4sCirce = "nl.gn0s1s" %% "elastic4s-json-circe" % Versions.elastic4s
+    val elastic4sCore   = "nl.gn0s1s"                     %% "elastic4s-core"          % Versions.elastic4s
+    val elastic4sCirce  = "nl.gn0s1s"                     %% "elastic4s-json-circe"    % Versions.elastic4s
+    val elastic4sClient = "nl.gn0s1s"                     %% "elastic4s-client-esjava" % Versions.elastic4s
+    val opensearchJava  = "org.opensearch.client"          % "opensearch-java"         % Versions.opensearchJava
+    val jacksonTime     = "com.fasterxml.jackson.datatype" % "jackson-datatype-jsr310" % Versions.jackson
+    val reactiveStreams = "org.reactivestreams"            % "reactive-streams"        % Versions.reactiveStreams
+
+    val all: Seq[ModuleID] = Seq(elastic4sCore, elastic4sCirce, elastic4sClient, opensearchJava, jacksonTime, reactiveStreams)
   }
 
   object IntegrationTesting {

@@ -1,7 +1,7 @@
 import Dependencies.Versions
 import com.typesafe.tools.mima.plugin.MimaKeys.mimaPreviousArtifacts
 
-lazy val binaryCompatibleWith = Set.empty[String]
+lazy val binaryCompatibleWith = Set("0.1.0")
 
 lazy val requiredJdk = 25
 
@@ -181,7 +181,8 @@ lazy val kyo = project
   .in(file("runtime/kyo"))
   .settings(commonSettings)
   .settings(
-    name := "opensearch4s-kyo",
+    name                  := "opensearch4s-kyo",
+    mimaPreviousArtifacts := Set.empty,
     libraryDependencies ++= Dependencies.Kyo.all,
   )
   .dependsOn(core, testkit % "test->compile;test->test")

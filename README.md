@@ -58,8 +58,8 @@ A complete application:
 import cats.effect.{IO, IOApp}
 
 import opensearch4s.json.JsonCodec
-import opensearch4s.cats.OpenSearchClientResource
 import opensearch4s.{ClientSettings, Index, Refresh}
+import opensearch4s.runtime.cats.OpenSearchClientResource
 
 final case class Book(id: String, title: String, author: String, year: Int, tags: List[String]) derives JsonCodec
 
@@ -135,7 +135,7 @@ More in [Documents](docs/documents.md).
 ### Streams
 
 ```scala
-import opensearch4s.cats.CatsInstances.given
+import opensearch4s.runtime.cats.CatsInstances.given
 
 books.search(classics).batchSize(1000).stream // fs2.Stream[IO, Book], over any number of documents
 ```
@@ -157,10 +157,10 @@ More in [Testing](docs/testing.md).
 
 | Module | Effect | Stream | Import |
 | --- | --- | --- | --- |
-| `opensearch4s-cats` | any `F` with `cats.effect.kernel.Async` | `fs2.Stream` | `opensearch4s.cats.CatsInstances.given` |
-| `opensearch4s-zio` | `zio.Task` | `zio.stream.ZStream` | `opensearch4s.zio.ZioInstances.given` |
-| `opensearch4s-kyo` | `A < (Async & Abort[Throwable])` | `kyo.Stream` | `opensearch4s.kyo.KyoInstances.given` |
-| `opensearch4s-rapid` | `rapid.Task` | `rapid.Stream` | `opensearch4s.rapid.RapidInstances.given` |
+| `opensearch4s-cats` | any `F` with `cats.effect.kernel.Async` | `fs2.Stream` | `opensearch4s.runtime.cats.CatsInstances.given` |
+| `opensearch4s-zio` | `zio.Task` | `zio.stream.ZStream` | `opensearch4s.runtime.zio.ZioInstances.given` |
+| `opensearch4s-kyo` | `A < (Async & Abort[Throwable])` | `kyo.Stream` | `opensearch4s.runtime.kyo.KyoInstances.given` |
+| `opensearch4s-rapid` | `rapid.Task` | `rapid.Stream` | `opensearch4s.runtime.rapid.RapidInstances.given` |
 
 See [Runtimes](docs/runtimes.md).
 

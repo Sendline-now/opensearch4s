@@ -8,7 +8,7 @@ import opensearch4s.{Index, Query}
 import opensearch4s.json.JsonCodec
 import opensearch4s.fields.{Bounds, DateType, FractionalType, TextType}
 
-import opensearch4s.cats.CatsInstances.given
+import opensearch4s.runtime.cats.CatsInstances.given
 
 object MomentItSpec:
   val Start: Instant = Instant.parse("2024-01-01T10:00:00Z")

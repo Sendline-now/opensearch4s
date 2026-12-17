@@ -11,7 +11,7 @@ import opensearch4s.search.Cursor
 import opensearch4s.json.JsonCodec
 import opensearch4s.{Index, IndexSettings, Sort, SortMode}
 
-import opensearch4s.cats.CatsInstances.given
+import opensearch4s.runtime.cats.CatsInstances.given
 
 object SortingItSpec:
   final case class Part(share: BigDecimal, ratio: Double, count: Int) derives JsonCodec

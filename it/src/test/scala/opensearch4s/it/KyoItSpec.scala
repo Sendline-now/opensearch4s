@@ -5,9 +5,9 @@ final class KyoItSpec extends RuntimeItSpec:
   locally {
     import kyo.{AllowUnsafe, Duration, KyoApp, Sync}
 
-    import opensearch4s.kyo.{KIO, KStream}
+    import opensearch4s.runtime.kyo.{KIO, KStream}
 
-    import opensearch4s.kyo.KyoInstances.given
+    import opensearch4s.runtime.kyo.KyoInstances.given
 
     given AllowUnsafe = AllowUnsafe.embrace.danger
 

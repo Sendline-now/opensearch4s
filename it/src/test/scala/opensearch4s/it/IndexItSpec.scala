@@ -180,7 +180,7 @@ final class IndexItSpec extends OpenSearchItSpec:
     }
 
     "say that a server is not there rather than fail a ping" in {
-      opensearch4s.cats
+      opensearch4s.runtime.cats
         .OpenSearchClientResource[IO](opensearch4s.ClientSettings.of("http://localhost:1").withRetryPolicy(opensearch4s.http.RetryPolicy.Never))
         .use(absent => IO.both(absent.ping, absent.info.attempt))
         .asserting { (ping, info) =>

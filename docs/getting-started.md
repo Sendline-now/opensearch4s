@@ -34,7 +34,7 @@ object Notes extends Index[Note, Long]("notes", _.id):
 * Each `val` declares a field: how OpenSearch indexes it, and so what you can ask about it. See
   [Index definitions](indexes.md).
 
-Import names, as here, rather than `opensearch4s.*`. The wildcard also brings in the packages `opensearch4s.cats`, `zio`,
+Import names, as here, rather than `opensearch4s.*`. The wildcard also brings in the packages `opensearch4s.runtime.cats`, `zio`,
 `kyo` and `rapid`, which then hide the libraries of the same names: `import cats.effect.IO` no longer compiles, and has to
 be `import _root_.cats.effect.IO`.
 
@@ -47,7 +47,7 @@ The [quick start](../README.md#quick-start) in the README is the whole program.
 ```scala
 object ZioMain extends zio.ZIOAppDefault:
   import opensearch4s.ClientSettings
-  import opensearch4s.zio.OpenSearchClientResource
+  import opensearch4s.runtime.zio.OpenSearchClientResource
 
   def run =
     zio.ZIO.scoped {
@@ -70,7 +70,7 @@ object ZioMain extends zio.ZIOAppDefault:
 ```scala
 object KyoMain extends kyo.KyoApp:
   import opensearch4s.ClientSettings
-  import opensearch4s.kyo.OpenSearchClientResource
+  import opensearch4s.runtime.kyo.OpenSearchClientResource
 
   run {
     for
@@ -90,7 +90,7 @@ object KyoMain extends kyo.KyoApp:
 ```scala
 object RapidMain extends rapid.RapidApp:
   import opensearch4s.ClientSettings
-  import opensearch4s.rapid.OpenSearchClientResource
+  import opensearch4s.runtime.rapid.OpenSearchClientResource
 
   def run(args: List[String]): rapid.Task[Unit] =
     OpenSearchClientResource(ClientSettings.of("http://localhost:9200")) { client =>

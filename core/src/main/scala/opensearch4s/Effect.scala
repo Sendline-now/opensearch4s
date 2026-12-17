@@ -5,8 +5,8 @@ import java.util.concurrent.CompletableFuture
 import scala.concurrent.duration.FiniteDuration
 
 @annotation.implicitNotFound(
-  "No Effect[${F}]. A runtime module supplies it: import opensearch4s.cats.CatsInstances.given, opensearch4s.zio.ZioInstances.given, " +
-    "opensearch4s.kyo.KyoInstances.given or opensearch4s.rapid.RapidInstances.given"
+  "No Effect[${F}]. A runtime module supplies it: import opensearch4s.runtime.cats.CatsInstances.given, opensearch4s.runtime.zio.ZioInstances.given, " +
+    "opensearch4s.runtime.kyo.KyoInstances.given or opensearch4s.runtime.rapid.RapidInstances.given"
 )
 trait Effect[F[*]]:
   def pure[A](a: A): F[A]

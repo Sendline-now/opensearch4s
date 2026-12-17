@@ -7,13 +7,13 @@ import cats.effect.IO
 
 import opensearch4s.results.WriteOutcome
 import opensearch4s.json.{JsonCodec, RawJson}
-import opensearch4s.cats.OpenSearchClientResource
 import opensearch4s.Catalogue.{Product, Products}
 import opensearch4s.http.{HttpMethod, HttpRequest}
+import opensearch4s.runtime.cats.OpenSearchClientResource
 import opensearch4s.it.Shelf.{display, loud, mouse, quiet}
 import opensearch4s.{BulkCommand, Index, KeylessIndex, OpenSearchError, Sku, UnmappedFields, Update}
 
-import opensearch4s.cats.CatsInstances.given
+import opensearch4s.runtime.cats.CatsInstances.given
 
 object DocumentItSpec:
   final case class Line(text: String, day: LocalDate) derives JsonCodec

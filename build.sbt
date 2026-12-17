@@ -32,7 +32,7 @@ lazy val olderJdkSettings = olderJdk.toSeq.flatMap { home =>
     Test / fork          := true,
     Test / javaHome      := Some(home),
     Test / baseDirectory := (LocalRootProject / baseDirectory).value,
-    Test / testOptions += Tests.Filter(suite => !suite.startsWith("opensearch4s.kyo.") && !suite.endsWith(".KyoItSpec")),
+    Test / testOptions += Tests.Filter(suite => !suite.startsWith("opensearch4s.runtime.kyo.") && !suite.endsWith(".KyoItSpec")),
   )
 }
 

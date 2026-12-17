@@ -4,7 +4,7 @@ import java.net.URI
 import java.time.Duration
 import java.util.concurrent.atomic.AtomicInteger
 import java.net.http.{HttpClient, HttpRequest as JdkRequest, HttpResponse as JdkResponse}
-import java.util.concurrent.{CancellationException, CompletableFuture, ConcurrentHashMap, ConcurrentLinkedQueue, TimeUnit, TimeoutException}
+import java.util.concurrent.{CancellationException, CompletableFuture, ConcurrentHashMap, ConcurrentLinkedQueue, Executor, ForkJoinPool, TimeUnit, TimeoutException}
 
 import scala.util.control.NonFatal
 
@@ -21,6 +21,7 @@ private[opensearch4s] final class JdkHttpBackend(settings: ClientSettings) exten
     val builder = HttpClient.newBuilder
       .version(HttpClient.Version.HTTP_1_1)
       .followRedirects(HttpClient.Redirect.NEVER)
+      .executor(JdkHttpBackend.Inline)
       .connectTimeout(Duration.ofNanos(math.max(1L, math.min(settings.connectTimeout.toNanos, settings.requestTimeout.toNanos / 2))))
 
     settings.sslContext.foreach(builder.sslContext)
@@ -57,6 +58,8 @@ private[opensearch4s] final class JdkHttpBackend(settings: ClientSettings) exten
       case _                        => ()
 
 private[opensearch4s] object JdkHttpBackend:
+
+  private val Inline: Executor = _.run()
 
   final class Answer(send: () => CompletableFuture[JdkResponse[Array[Byte]]]) extends CompletableFuture[HttpResponse]:
 
@@ -121,7 +124,8 @@ private[opensearch4s] object JdkHttpBackend:
           taken.incrementAndGet(): Unit
           next.exchange(() =>
             taken.decrementAndGet(): Unit
-            proceed()
+            if !(urgent.isEmpty && waiting.isEmpty)
+            then ForkJoinPool.commonPool.execute(() => proceed())
           )
     end startWaiting
   end Turns

@@ -1,0 +1,31 @@
+# Changelog
+
+[← back to the README](README.md)
+
+Notable changes per release. Binary compatibility rules and upgrade notes are in
+[COMPATIBILITY.md](COMPATIBILITY.md); what is left out is in [ROADMAP.md](ROADMAP.md).
+
+## 0.1.0
+
+First public release: `opensearch4s` for OpenSearch 2.19 and 3 on Scala 3.9 LTS.
+
+### Added
+
+- **`opensearch4s-json`**: `JsonCodec` and its derivation for case classes, named tuples, enums and sealed traits, on
+  `jsoniter-scala-core`, with field naming and errors that name the path.
+- **`opensearch4s-core`**:
+  - `Index` definitions: the mapping, the typed fields and the document's id in one place, nested documents and objects,
+    settings, analysis and aliases, and `createIfAbsent` that reports how an existing mapping differs.
+  - Documents: save, insert, read, update and delete, optimistic concurrency, updates of many documents by query, and
+    bulk writes that are split by size and repeat only the refused commands.
+  - Typed queries, sorting, highlighting, partial reads into a named tuple or a case class, search cursors, and streams
+    over a scroll that is closed however the stream ends.
+  - Typed metric and bucket aggregations that return a named tuple.
+  - `OpenSearchError`, which tells a request that never arrived from one whose outcome is not known.
+  - Several nodes, retries that never repeat a write which may have been done, basic and bearer authentication, TLS from
+    PEM files, and an `HttpBackend` to wrap or replace.
+- **`opensearch4s-cats`**, **`opensearch4s-zio`**, **`opensearch4s-kyo`**, **`opensearch4s-rapid`**: the client with the
+  effect, the stream and the resource of each runtime.
+- **`opensearch4s-circe`**, **`opensearch4s-zio-json`**: use the codecs your models already have.
+- **`opensearch4s-aws`**: request signing for Amazon OpenSearch Service and Serverless, without the AWS SDK.
+- **`opensearch4s-testkit`**: `FakeBackend`, which answers with what you prepared and records what was sent.

@@ -26,6 +26,7 @@ final class HttpRequest private (
     val headers: Vector[(String, String)],
     val repeat: Repeat,
     val timeout: Option[FiniteDuration],
+    private[opensearch4s] val isUrgent: Boolean,
 ):
   def withParam(name: String, value: String): HttpRequest            = copy(params = params :+ (name, value))
   def withParams(added: Vector[(String, String)]): HttpRequest       = if added.isEmpty then this else copy(params = params ++ added)
@@ -35,6 +36,8 @@ final class HttpRequest private (
 
   def withHeader(name: String, value: String): HttpRequest = copy(headers = headers :+ (name, value))
   def withRepeat(value: Repeat): HttpRequest               = copy(repeat = value)
+
+  private[opensearch4s] def urgent: HttpRequest = copy(isUrgent = true)
 
   private[opensearch4s] def writing(body: JsonWriter => Unit): HttpRequest = withBody(JsonBytes.writeWith(body), HttpRequest.Json)
 
@@ -54,7 +57,8 @@ final class HttpRequest private (
       headers: Vector[(String, String)] = headers,
       repeat: Repeat = repeat,
       timeout: Option[FiniteDuration] = timeout,
-  ): HttpRequest = new HttpRequest(method, path, params, body, contentType, headers, repeat, timeout)
+      isUrgent: Boolean = isUrgent,
+  ): HttpRequest = new HttpRequest(method, path, params, body, contentType, headers, repeat, timeout, isUrgent)
 
 object HttpRequest:
   private[opensearch4s] val Json        = "application/json"
@@ -75,6 +79,7 @@ object HttpRequest:
       headers = Vector.empty,
       repeat = if method == HttpMethod.Get || method == HttpMethod.Head then Repeat.Always else Repeat.Never,
       timeout = None,
+      isUrgent = false,
     )
   end apply
 

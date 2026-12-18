@@ -41,7 +41,7 @@ class ProductCodecBenchmark:
 
   @Benchmark def readOpensearch4s(): Product = JsonBytes.read[Product](bytes)
   @Benchmark def readJsoniter(): Product     = readFromArray[Product](bytes)
-  @Benchmark def readCirce(): Product        = io.circe.parser.decode[Product](String(bytes, UTF_8)).fold(throw _, identity)
+  @Benchmark def readCirce(): Product        = io.circe.jawn.decodeByteArray[Product](bytes).fold(throw _, identity)
   @Benchmark def readZioJson(): Product      = String(bytes, UTF_8).fromJson[Product].fold(sys.error, identity)
   @Benchmark def readJackson(): JavaProduct  = JavaShop.MAPPER.readValue(bytes, classOf[JavaProduct])
 

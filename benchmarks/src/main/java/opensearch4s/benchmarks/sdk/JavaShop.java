@@ -26,6 +26,7 @@ public final class JavaShop {
     transport =
         ApacheHttpClient5TransportBuilder.builder(new HttpHost("http", host, port))
             .setMapper(new JacksonJsonpMapper(MAPPER))
+            .setHttpClientConfigCallback(http -> http.disableContentCompression())
             .build();
     client = new OpenSearchClient(transport);
   }
@@ -74,7 +75,7 @@ public final class JavaShop {
     return client.index(i -> i.index("written").id(product.id()).document(product)).version();
   }
 
-  public int saveAll(List<JavaProduct> products) throws IOException {
+  public long saveAll(List<JavaProduct> products) throws IOException {
     return client
         .bulk(
             b -> {
@@ -84,7 +85,9 @@ public final class JavaShop {
               return b;
             })
         .items()
-        .size();
+        .stream()
+        .filter(item -> item.error() == null)
+        .count();
   }
 
   public long update(String id, double price) throws IOException {

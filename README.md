@@ -230,9 +230,18 @@ release are in **[CHANGELOG.md](CHANGELOG.md)**. What is left out is in **[ROADM
 On cats-effect, with OpenSearch on the same machine, time and memory for one operation, lower is better:
 
 <!-- report:readme -->
+
+| Operation | **opensearch4s** | Official Java client | elastic4s |
+| --- | ---: | ---: | ---: |
+| Search, 1,000 hits | **3.59 ms** | 4.66 ms | 8.42 ms |
+| Search, 1,000 hits: memory | **2.07 MB** | 4.80 MB | 15.7 MB |
+| Save 100 products in one bulk | **1.49 ms** | 1.46 ms | 1.71 ms |
+| Read one product by id | **0.19 ms** | 0.12 ms | 0.20 ms |
+
 <!-- /report -->
 
-<!-- after the run: one sentence on where the clients are close, e.g. on a single document -->
+The more a response carries, the further ahead `opensearch4s` is. On a single document the official client is the
+fastest, by 0.05 to 0.08 ms a request.
 [BENCHMARKS.md](BENCHMARKS.md) has the other operations, [five JSON codecs](BENCHMARKS.md#codecs) side by side, the
 [four runtimes](BENCHMARKS.md#choosing-a-runtime), and how to run it yourself.
 

@@ -46,7 +46,7 @@ once a week.
 | `aws`, `testkit` | request signing; `FakeBackend` |
 | `it` | tests against OpenSearch, compiled by the newest Scala |
 | `docs` | the guides, and the project that compiles their snippets |
-| `benchmarks` | JMH |
+| `benchmarks` | JMH: the clients against a live OpenSearch, and the codecs; see [BENCHMARKS.md](BENCHMARKS.md) |
 | `consumer` | a build of its own that uses the published artifacts |
 
 ## Tests

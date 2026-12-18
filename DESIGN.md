@@ -71,7 +71,9 @@ where it lies, and `_source` is decoded in place.
 
 `JsonCodec` is a type of its own rather than jsoniter's `JsonValueCodec` for what it adds: the stored names, which
 queries need, what a missing field means, and a path in the error. Circe and zio-json are bridges and pay for their own
-representation. [BENCHMARKS.md](BENCHMARKS.md) has the numbers.
+representation. [Codecs](BENCHMARKS.md#codecs) has the numbers, and
+[the clients](BENCHMARKS.md#opensearch4s-the-java-client-and-elastic4s) show what it does to a search that returns 1,000
+documents.
 
 ## The transport is the JDK's
 

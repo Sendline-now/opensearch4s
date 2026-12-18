@@ -225,6 +225,17 @@ baseline. `opensearch4s-kyo` sits outside that promise while kyo is on a release
 The rules, and the versions of Scala, Java and OpenSearch, are in **[COMPATIBILITY.md](COMPATIBILITY.md)**. Changes per
 release are in **[CHANGELOG.md](CHANGELOG.md)**. What is left out is in **[ROADMAP.md](ROADMAP.md)**.
 
+## Benchmarks
+
+On cats-effect, with OpenSearch on the same machine, time and memory for one operation, lower is better:
+
+<!-- report:readme -->
+<!-- /report -->
+
+<!-- after the run: one sentence on where the clients are close, e.g. on a single document -->
+[BENCHMARKS.md](BENCHMARKS.md) has the other operations, [five JSON codecs](BENCHMARKS.md#codecs) side by side, the
+[four runtimes](BENCHMARKS.md#choosing-a-runtime), and how to run it yourself.
+
 ## How it compares
 
 * **[elastic4s](https://github.com/Philippus/elastic4s)** covers far more of the API, supports Scala 2.12 and 2.13, and

@@ -151,7 +151,7 @@ object ClientOps:
     def search(limit: Int): Seq[JavaProduct]   = client.search(limit).asScala.toSeq
     def averages(): Double                     = client.averages()
     def save(number: Int): Any                 = client.save(Shop.toJava(Shop.product(number)))
-    def saveHundred(): Int                     = client.saveAll(javaBatch)
+    def saveHundred(): Int                     = client.saveAll(javaBatch).toInt
     def update(id: String, price: Double): Any = client.update(id, price)
     def products: Seq[Any]                     = search(Documents)
     def close(): Unit                          = client.close()

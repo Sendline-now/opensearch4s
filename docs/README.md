@@ -24,5 +24,6 @@ search is defined in [Index definitions](indexes.md).
 * [CHANGELOG.md](../CHANGELOG.md): notable changes per release.
 * [COMPATIBILITY.md](../COMPATIBILITY.md): binary compatibility rules and Scala, Java and OpenSearch versions.
 * [DESIGN.md](../DESIGN.md): why the library is the way it is.
-* [BENCHMARKS.md](../BENCHMARKS.md): what was measured and how to run it.
+* [BENCHMARKS.md](../BENCHMARKS.md): the client next to the official Java client and elastic4s, the codecs, the runtimes,
+  and how to run it.
 * [ROADMAP.md](../ROADMAP.md): what is left out for now, and what to do meanwhile.

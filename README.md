@@ -43,7 +43,7 @@ If opensearch4s saves you time, a ⭐ on GitHub helps other Scala developers fin
 ## Quick start
 
 ```scala
-libraryDependencies += "now.sendline" %% "opensearch4s-cats" % "0.1.0"
+libraryDependencies += "now.sendline" %% "opensearch4s-cats" % "0.1.1"
 ```
 
 Start a throwaway OpenSearch on `localhost:9200`:
@@ -200,7 +200,7 @@ Every Scala block in this README and in the guides is compiled by the build. Oth
 ## Modules
 
 ```scala
-"now.sendline" %% "opensearch4s-<module>" % "0.1.0"
+"now.sendline" %% "opensearch4s-<module>" % "0.1.1"
 ```
 
 | Module | Notes |

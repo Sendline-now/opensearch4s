@@ -5,7 +5,7 @@
 Add the module of your runtime. It brings `opensearch4s-core` and `opensearch4s-json` with it:
 
 ```scala
-libraryDependencies += "now.sendline" %% "opensearch4s-zio" % "0.1.0" // or -cats, -kyo, -rapid
+libraryDependencies += "now.sendline" %% "opensearch4s-zio" % "0.1.1" // or -cats, -kyo, -rapid
 ```
 
 For a server to try it on:

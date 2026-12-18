@@ -17,6 +17,7 @@ test -x "$jdk/bin/javac"
 "$docker" info --format '{{.OperatingSystem}} {{.KernelVersion}} {{.ServerVersion}}' > "$out/engine.txt"
 git rev-parse HEAD > "$out/revision.txt"
 "$jdk/bin/java" -version 2> "$out/java.txt"
+{ grep -m1 'model name' /proc/cpuinfo; grep MemTotal /proc/meminfo; grep PRETTY_NAME /etc/os-release; uname -r; } > "$out/machine.txt"
 
 sbt 'export benchmarks/Jmh/fullClasspathAsJars' > "$out/build.log" 2>&1 || { tail -20 "$out/build.log"; exit 1; }
 python3 - "$out" <<'PY'

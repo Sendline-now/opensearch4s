@@ -14,7 +14,7 @@ object Dependencies {
     val catsEffectTesting = "1.8.0"
     val fs2               = "3.16.0"
 
-    val zio = "2.1.27"
+    val zio = "2.1.28"
 
     val kyo = "1.0.0-RC7"
 
@@ -22,7 +22,7 @@ object Dependencies {
 
     val elastic4s       = "9.5.2"
     val opensearchJava  = "3.11.0"
-    val jackson         = "2.22.4"
+    val jackson         = "2.23.1"
     val reactiveStreams = "1.0.4"
 
     val testcontainers = "2.0.5"

@@ -7,7 +7,7 @@ against a container. For everything around it (what your code sends, and what it
 `opensearch4s-testkit` has `FakeBackend`:
 
 ```scala
-libraryDependencies += "now.sendline" %% "opensearch4s-testkit" % "0.1.1" % Test
+libraryDependencies += "now.sendline" %% "opensearch4s-testkit" % "0.1.2" % Test
 ```
 
 ```scala

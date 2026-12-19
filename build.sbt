@@ -1,7 +1,7 @@
 import Dependencies.Versions
 import com.typesafe.tools.mima.plugin.MimaKeys.mimaPreviousArtifacts
 
-lazy val binaryCompatibleWith = Set("0.1.0")
+lazy val binaryCompatibleWith = Set("0.1.0", "0.1.1")
 
 lazy val requiredJdk = 25
 
@@ -54,7 +54,7 @@ lazy val commonSettings = olderJdkSettings ++ Seq(
   organizationHomepage   := Some(uri("https://oss.sendline.now/")),
   homepage               := Some(uri("https://oss.sendline.now/opensearch4s/")),
   description            := "OpenSearch client for Scala 3: typed indexes, queries and aggregations on any runtime",
-  version                := "0.1.1",
+  version                := "0.1.2",
   versionScheme          := Some("semver-spec"),
   scalaVersion           := Versions.scala3,
   parallelExecution      := true,

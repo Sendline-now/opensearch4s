@@ -93,9 +93,12 @@ Memory allocated in the JVM:
   elastic4s takes more than twice as long with seven times the memory. At 10 hits the three take the same time,
   within 0.04 ms, and the memory keeps the same order.
 * **A single document is where the official client leads.** It reads, saves and updates one product 0.05 to 0.08 ms
-  sooner than `opensearch4s`, which is a third of a read. Its transport is Apache HttpClient 5, and `opensearch4s` runs
-  on the JDK's HTTP client; the codec is not the difference, as it takes under half a microsecond. elastic4s is as
-  fast as `opensearch4s` on reads and saves, and as fast as the Java client on updates.
+  sooner than `opensearch4s`, which is a third of a read. The benchmark calls the Java client from its own thread,
+  which waits there for the answer. A call of `opensearch4s` starts an effect on its runtime and comes back to a fiber
+  from the HTTP client's thread. That way is most of the difference: called without a runtime, the HTTP backend of
+  `opensearch4s` answers within 0.02 ms of the Java client. It costs the same whatever the response carries, so it
+  shows on one document and not on a thousand. The codec takes under half a microsecond. elastic4s is as fast as
+  `opensearch4s` on reads and saves, and as fast as the Java client on updates.
 * **A bulk of 100 takes the same time with `opensearch4s` and the Java client,** 1.5 ms, and 1.7 ms with elastic4s. All
   three send the same 100 commands. `opensearch4s` allocates two thirds of the Java client's memory and a sixth of
   elastic4s's.

@@ -234,7 +234,7 @@ On cats-effect, with OpenSearch on the same machine, time and memory for one ope
 | Operation | **opensearch4s** | Official Java client | elastic4s |
 | --- | ---: | ---: | ---: |
 | Search, 1,000 hits | **3.59 ms** | 4.66 ms | 8.42 ms |
-| Search, 1,000 hits: memory | **2.07 MB** | 4.80 MB | 15.7 MB |
+| Search, 1,000 hits: memory | **2.17 MB** | 5.04 MB | 16.5 MB |
 | Save 100 products in one bulk | **1.49 ms** | 1.46 ms | 1.71 ms |
 | Read one product by id | **0.19 ms** | 0.12 ms | 0.20 ms |
 

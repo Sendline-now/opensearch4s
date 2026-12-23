@@ -7,12 +7,12 @@ which runtime is the fastest. Every number here is the time or the memory of **o
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="benchmarks/charts/clients-dark.svg">
-  <img src="benchmarks/charts/clients-light.svg" width="480" alt="A search that returns 1,000 products, on cats-effect: opensearch4s takes 3.6 ms and 2.1 MB, the official Java client 4.7 ms and 4.8 MB, elastic4s 8.4 ms and 15.7 MB">
+  <img src="benchmarks/charts/clients-light.svg" width="480" alt="A search that returns 1,000 products, on cats-effect: opensearch4s takes 3.6 ms and 2.2 MB, the official Java client 4.7 ms and 5.0 MB, elastic4s 8.4 ms and 16.5 MB">
 </picture>
 
 * **A search that returns 1,000 products takes 3.6 ms with `opensearch4s`, 4.7 ms with the official Java client and
   8.4 ms with elastic4s.**
-* **It allocates 2.1 MB, where the Java client allocates 4.8 MB and elastic4s 15.7 MB.** Less garbage means fewer
+* **It allocates 2.2 MB, where the Java client allocates 5.0 MB and elastic4s 16.5 MB.** Less garbage means fewer
   pauses under load.
 * **On a single document the official Java client is the fastest,** by 0.05 to 0.08 ms a request. Reading one product
   takes it 0.12 ms and `opensearch4s` 0.19 ms.
@@ -74,13 +74,13 @@ Memory allocated in the JVM:
 
 | Operation | Official Java client | **opensearch4s** | elastic4s |
 | --- | ---: | ---: | ---: |
-| Read one product by id | 18.3 KB | 21.7 KB | 51.0 KB |
-| Search, 10 hits | 78.0 KB | 44.6 KB | 210 KB |
-| Search, 1,000 hits | 4.80 MB | 2.07 MB | 15.7 MB |
-| Terms with an average, 10,000 products | 38.0 KB | 25.6 KB | 57.9 KB |
-| Save one product | 33.2 KB | 22.7 KB | 53.0 KB |
-| Save 100 products in one bulk | 0.34 MB | 0.22 MB | 1.40 MB |
-| Update one field | 32.3 KB | 23.3 KB | 48.5 KB |
+| Read one product by id | 18.8 KB | 22.2 KB | 52.2 KB |
+| Search, 10 hits | 79.9 KB | 45.7 KB | 215 KB |
+| Search, 1,000 hits | 5.04 MB | 2.17 MB | 16.5 MB |
+| Terms with an average, 10,000 products | 38.9 KB | 26.2 KB | 59.3 KB |
+| Save one product | 34.0 KB | 23.3 KB | 54.3 KB |
+| Save 100 products in one bulk | 0.36 MB | 0.23 MB | 1.47 MB |
+| Update one field | 33.0 KB | 23.9 KB | 49.6 KB |
 
 <!-- /report -->
 
@@ -121,11 +121,11 @@ as above:
 
 | Codec | Read: time | Read: memory | Write: time | Write: memory |
 | --- | ---: | ---: | ---: | ---: |
-| jsoniter-scala | 0.27 µs | 1.08 KB | 0.14 µs | 0.35 KB |
-| **opensearch4s JsonCodec** | 0.37 µs | 1.23 KB | 0.27 µs | 0.38 KB |
-| Jackson | 1.12 µs | 3.88 KB | 0.47 µs | 1.29 KB |
-| zio-json | 1.14 µs | 3.58 KB | 0.40 µs | 2.42 KB |
-| circe | 1.70 µs | 7.65 KB | 1.28 µs | 7.58 KB |
+| jsoniter-scala | 0.27 µs | 1.10 KB | 0.14 µs | 0.36 KB |
+| **opensearch4s JsonCodec** | 0.37 µs | 1.26 KB | 0.27 µs | 0.38 KB |
+| Jackson | 1.12 µs | 3.98 KB | 0.47 µs | 1.32 KB |
+| zio-json | 1.14 µs | 3.67 KB | 0.40 µs | 2.48 KB |
+| circe | 1.70 µs | 7.83 KB | 1.28 µs | 7.76 KB |
 
 <!-- /report -->
 
@@ -166,13 +166,13 @@ Memory allocated in the JVM:
 
 | Operation | Official Java client | cats-effect | ZIO | rapid | Kyo |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Read one product by id | 18.3 KB | 21.7 KB | 21.9 KB | 20.0 KB | 23.7 KB |
-| Search, 10 hits | 78.0 KB | 44.6 KB | 45.5 KB | 43.2 KB | 47.1 KB |
-| Search, 1,000 hits | 4.80 MB | 2.07 MB | 2.07 MB | 2.07 MB | 2.08 MB |
-| Terms with an average, 10,000 products | 38.0 KB | 25.6 KB | 26.3 KB | 24.1 KB | 27.8 KB |
-| Save one product | 33.2 KB | 22.7 KB | 23.1 KB | 21.4 KB | 24.8 KB |
-| Save 100 products in one bulk | 349 KB | 221 KB | 219 KB | 220 KB | 224 KB |
-| Update one field | 32.3 KB | 23.3 KB | 23.7 KB | 22.0 KB | 25.3 KB |
+| Read one product by id | 18.8 KB | 22.2 KB | 22.5 KB | 20.5 KB | 24.2 KB |
+| Search, 10 hits | 79.9 KB | 45.7 KB | 46.6 KB | 44.3 KB | 48.2 KB |
+| Search, 1,000 hits | 5.04 MB | 2.17 MB | 2.17 MB | 2.17 MB | 2.18 MB |
+| Terms with an average, 10,000 products | 38.9 KB | 26.2 KB | 26.9 KB | 24.6 KB | 28.5 KB |
+| Save one product | 34.0 KB | 23.3 KB | 23.6 KB | 21.9 KB | 25.4 KB |
+| Save 100 products in one bulk | 357 KB | 227 KB | 224 KB | 225 KB | 229 KB |
+| Update one field | 33.0 KB | 23.9 KB | 24.3 KB | 22.5 KB | 25.9 KB |
 
 <!-- /report -->
 
@@ -226,6 +226,7 @@ clients in [ClientOps](benchmarks/src/main/scala/opensearch4s/benchmarks/ClientO
 * `opensearch4s` runs each call to the end with its runtime's own way of running an effect, so the cost of the runtime
   is included. The Java client is synchronous, and elastic4s's `Future` is awaited.
 * The memory is what is allocated in the JVM during one call. It leaves out the server.
+  Memory is in decimal units: 1 KB is 1,000 bytes.
 * OpenSearch and the JVM run in two containers that share a loopback interface, on separate CPU sets.
 
 <!-- report:errors -->

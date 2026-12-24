@@ -46,4 +46,6 @@ CI runs the tests on JDK 17, 21 and 25. Building the repository needs JDK 25.
 
 ## Release history
 
+* `0.1.2` — ZIO 2.1.28; binary compatible with 0.1.0 and 0.1.1.
+* `0.1.1` — single requests answer sooner; binary compatible with 0.1.0.
 * `0.1.0` is the first release.

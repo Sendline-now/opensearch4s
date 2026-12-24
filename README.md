@@ -43,7 +43,7 @@ If opensearch4s saves you time, a ⭐ on GitHub helps other Scala developers fin
 ## Quick start
 
 ```scala
-libraryDependencies += "now.sendline" %% "opensearch4s-cats" % "0.1.0"
+libraryDependencies += "now.sendline" %% "opensearch4s-cats" % "0.1.2"
 ```
 
 Start a throwaway OpenSearch on `localhost:9200`:
@@ -200,7 +200,7 @@ Every Scala block in this README and in the guides is compiled by the build. Oth
 ## Modules
 
 ```scala
-"now.sendline" %% "opensearch4s-<module>" % "0.1.0"
+"now.sendline" %% "opensearch4s-<module>" % "0.1.2"
 ```
 
 | Module | Notes |
@@ -224,6 +224,26 @@ baseline. `opensearch4s-kyo` sits outside that promise while kyo is on a release
 
 The rules, and the versions of Scala, Java and OpenSearch, are in **[COMPATIBILITY.md](COMPATIBILITY.md)**. Changes per
 release are in **[CHANGELOG.md](CHANGELOG.md)**. What is left out is in **[ROADMAP.md](ROADMAP.md)**.
+
+## Benchmarks
+
+On cats-effect, with OpenSearch on the same machine, time and memory for one operation, lower is better:
+
+<!-- report:readme -->
+
+| Operation | **opensearch4s** | Official Java client | elastic4s |
+| --- | ---: | ---: | ---: |
+| Search, 1,000 hits | **3.59 ms** | 4.66 ms | 8.42 ms |
+| Search, 1,000 hits: memory | **2.17 MB** | 5.04 MB | 16.5 MB |
+| Save 100 products in one bulk | **1.49 ms** | 1.46 ms | 1.71 ms |
+| Read one product by id | **0.19 ms** | 0.12 ms | 0.20 ms |
+
+<!-- /report -->
+
+The more a response carries, the further ahead `opensearch4s` is. On a single document the official client is the
+fastest, by 0.05 to 0.08 ms a request.
+[BENCHMARKS.md](BENCHMARKS.md) has the other operations, [five JSON codecs](BENCHMARKS.md#codecs) side by side, the
+[four runtimes](BENCHMARKS.md#choosing-a-runtime), and how to run it yourself.
 
 ## How it compares
 

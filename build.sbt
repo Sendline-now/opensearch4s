@@ -1,7 +1,7 @@
 import Dependencies.Versions
 import com.typesafe.tools.mima.plugin.MimaKeys.mimaPreviousArtifacts
 
-lazy val binaryCompatibleWith = Set.empty[String]
+lazy val binaryCompatibleWith = Set("0.1.0", "0.1.1")
 
 lazy val requiredJdk = 25
 
@@ -54,7 +54,7 @@ lazy val commonSettings = olderJdkSettings ++ Seq(
   organizationHomepage   := Some(uri("https://oss.sendline.now/")),
   homepage               := Some(uri("https://oss.sendline.now/opensearch4s/")),
   description            := "OpenSearch client for Scala 3: typed indexes, queries and aggregations on any runtime",
-  version                := "0.1.0",
+  version                := "0.1.2",
   versionScheme          := Some("semver-spec"),
   scalaVersion           := Versions.scala3,
   parallelExecution      := true,
@@ -181,7 +181,8 @@ lazy val kyo = project
   .in(file("runtime/kyo"))
   .settings(commonSettings)
   .settings(
-    name := "opensearch4s-kyo",
+    name                  := "opensearch4s-kyo",
+    mimaPreviousArtifacts := Set.empty,
     libraryDependencies ++= Dependencies.Kyo.all,
   )
   .dependsOn(core, testkit % "test->compile;test->test")
@@ -223,13 +224,9 @@ lazy val benchmarks = project
   .settings(
     name := "opensearch4s-benchmarks",
     Jmh / dependencyClasspath += Attributed.blank((Compile / packageBin).value),
-    libraryDependencies ++= Seq(
-      Dependencies.Benchmarks.elastic4sCore,
-      Dependencies.Benchmarks.elastic4sCirce,
-      Dependencies.Json.circeGeneric,
-    ),
+    libraryDependencies ++= Dependencies.Benchmarks.all ++ Seq(Dependencies.Json.circeGeneric, Dependencies.Json.circeParser, Dependencies.Json.jsoniterMacros),
   )
-  .dependsOn(core, circe, testkit % "compile->test")
+  .dependsOn(core, circe, zioJson, cats, zio, kyo, rapid)
 
 lazy val it = project
   .in(file("it"))

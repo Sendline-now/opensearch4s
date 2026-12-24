@@ -1,4 +1,4 @@
-lazy val opensearch4sVersion = sys.env.getOrElse("OPENSEARCH4S_VERSION", "0.1.0")
+lazy val opensearch4sVersion = sys.env.getOrElse("OPENSEARCH4S_VERSION", "0.1.1")
 
 name         := "opensearch4s-consumer"
 scalaVersion := sys.env.getOrElse("CONSUMER_SCALA", "3.9.0")

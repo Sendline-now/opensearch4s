@@ -4,7 +4,7 @@ import java.net.URI
 import java.time.Duration
 import java.util.concurrent.atomic.AtomicInteger
 import java.net.http.{HttpClient, HttpRequest as JdkRequest, HttpResponse as JdkResponse}
-import java.util.concurrent.{CancellationException, CompletableFuture, ConcurrentHashMap, ConcurrentLinkedQueue, TimeUnit, TimeoutException}
+import java.util.concurrent.{CancellationException, CompletableFuture, ConcurrentHashMap, ConcurrentLinkedQueue, Executor, ForkJoinPool, TimeUnit, TimeoutException}
 
 import scala.util.control.NonFatal
 
@@ -21,6 +21,7 @@ private[opensearch4s] final class JdkHttpBackend(settings: ClientSettings) exten
     val builder = HttpClient.newBuilder
       .version(HttpClient.Version.HTTP_1_1)
       .followRedirects(HttpClient.Redirect.NEVER)
+      .executor(JdkHttpBackend.Inline)
       .connectTimeout(Duration.ofNanos(math.max(1L, math.min(settings.connectTimeout.toNanos, settings.requestTimeout.toNanos / 2))))
 
     settings.sslContext.foreach(builder.sslContext)
@@ -45,7 +46,7 @@ private[opensearch4s] final class JdkHttpBackend(settings: ClientSettings) exten
     pending.add(answer): Unit
     answer.whenComplete((_, _) => pending.remove(answer): Unit): Unit
     answer.orTimeout(request.timeout.getOrElse(settings.requestTimeout).toNanos, TimeUnit.NANOSECONDS): Unit
-    turns.start(answer)
+    turns.start(answer, request.isUrgent)
     answer
   end send
 
@@ -57,6 +58,8 @@ private[opensearch4s] final class JdkHttpBackend(settings: ClientSettings) exten
       case _                        => ()
 
 private[opensearch4s] object JdkHttpBackend:
+
+  private val Inline: Executor = _.run()
 
   final class Answer(send: () => CompletableFuture[JdkResponse[Array[Byte]]]) extends CompletableFuture[HttpResponse]:
 
@@ -81,21 +84,23 @@ private[opensearch4s] object JdkHttpBackend:
   end Answer
 
   final class Turns(limit: Int):
+    private val urgent  = ConcurrentLinkedQueue[Answer]()
     private val waiting = ConcurrentLinkedQueue[Answer]()
     private val taken   = AtomicInteger(0)
     private val rounds  = AtomicInteger(0)
 
     @volatile private var closed = false
 
-    def start(answer: Answer): Unit =
+    def start(answer: Answer, isUrgent: Boolean): Unit =
       if closed
       then answer.completeExceptionally(IllegalStateException("the client is closed")): Unit
       else
-        waiting.add(answer): Unit
+        (if isUrgent then urgent else waiting).add(answer): Unit
         proceed()
 
     def close(): Unit =
       closed = true
+      urgent.clear()
       waiting.clear()
 
     private def proceed(): Unit =
@@ -110,16 +115,17 @@ private[opensearch4s] object JdkHttpBackend:
     end proceed
 
     private def startWaiting(): Unit =
-      while !closed && taken.get < limit && !waiting.isEmpty
+      while !closed && taken.get < limit && !(urgent.isEmpty && waiting.isEmpty)
       do
-        val next = waiting.poll()
+        val next = Option(urgent.poll()).getOrElse(waiting.poll())
 
         if next != null && !next.isDone
         then
           taken.incrementAndGet(): Unit
           next.exchange(() =>
             taken.decrementAndGet(): Unit
-            proceed()
+            if !(urgent.isEmpty && waiting.isEmpty)
+            then ForkJoinPool.commonPool.execute(() => proceed())
           )
     end startWaiting
   end Turns

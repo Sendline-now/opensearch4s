@@ -27,7 +27,8 @@ Requests go round the nodes you name. A node that refuses a connection is passed
 discover other nodes; behind a load balancer, name the balancer.
 
 Each request under way has a connection of its own. Beyond `maxConcurrentRequests`, requests wait for their turn inside
-the client, and the wait counts towards their timeout.
+the client, and the wait counts towards their timeout. Closing a scroll goes ahead of the others, so that streams given up
+under load do not pile up on the server.
 
 | What happened | Is the request sent again? |
 | --- | --- |

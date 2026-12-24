@@ -5,6 +5,23 @@
 Notable changes per release. Binary compatibility rules and upgrade notes are in
 [COMPATIBILITY.md](COMPATIBILITY.md); what is left out is in [ROADMAP.md](ROADMAP.md).
 
+## 0.1.2
+
+Binary compatible with 0.1.0 and 0.1.1.
+
+### Dependencies
+
+- ZIO 2.1.28. The build uses sbt 2.1.3.
+
+## 0.1.1
+
+Binary compatible with 0.1.0.
+
+### Fixed
+
+- A single request answered about 60 µs later than it could: the JDK HTTP client handed every response to its own
+  thread pool before the runtime got it. The exchange now completes on the thread that read it.
+
 ## 0.1.0
 
 First public release: `opensearch4s` for OpenSearch 2.19 and 3 on Scala 3.9 LTS.

@@ -190,7 +190,7 @@ private[opensearch4s] final class SearchQueryImpl[F[*], S[*], E, A, R](
       case Some(scrollId) => F.handleErrorWith(F.void(calls.raw(closing(scrollId))))(_ => F.unit)
 
   private def closing(scrollId: String): HttpRequest =
-    HttpRequest(HttpMethod.Delete, "_search", "scroll")
+    HttpRequest(HttpMethod.Delete, "_search", "scroll").urgent
       .withRepeat(Repeat.WhenRefused)
       .withTimeout(Some(SearchQueryImpl.LongestClosing.min(target.timeout.getOrElse(calls.requestTimeout))))
       .writing(out => out.obj(out.strings("scroll_id", List(scrollId))))

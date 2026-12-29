@@ -68,7 +68,7 @@ abstract class RuntimeBehaviour[F[*], S[*]](name: String)(using F: Effect[F], br
       val (backend, served) = paging(1000)
       run(take(booksOf(backend).search.batchSize(1).stream, 3)) should have size 3
       served.get should be <= 5
-      backend.requests.last.method shouldBe HttpMethod.Delete
+      eventually(backend.requests.last.method shouldBe HttpMethod.Delete)
     }
 
     "abort the request when its fiber is cancelled" in {

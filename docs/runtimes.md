@@ -55,6 +55,9 @@ final class BookRepository[F[_]: Async](client: OpenSearchClient[F, CatsStream[F
 A generic method that streams has to take a `Streamable[KStream, A]`, because kyo needs the `Tag` of the element type.
 At a concrete type it is found without asking.
 
+A stream that ends early, after `take` for example, closes its scroll in the background, so that request may leave a
+moment after you have the result.
+
 kyo is on a release candidate, so `opensearch4s-kyo` may have to change between minor versions.
 
 ## A runtime of your own

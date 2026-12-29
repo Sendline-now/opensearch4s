@@ -10,7 +10,7 @@ object Dependencies {
     val circe    = "0.14.17"
     val zioJson  = "1.1.3"
 
-    val catsEffect3       = "3.7.1"
+    val catsEffect3       = "3.7.2"
     val catsEffectTesting = "1.8.0"
     val fs2               = "3.16.0"
 
@@ -21,7 +21,7 @@ object Dependencies {
     val rapid = "2.10.0"
 
     val elastic4s       = "9.5.2"
-    val opensearchJava  = "3.11.0"
+    val opensearchJava  = "3.11.1"
     val jackson         = "2.23.1"
     val reactiveStreams = "1.0.4"
 

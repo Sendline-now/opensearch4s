@@ -5,6 +5,12 @@
 Notable changes per release. Binary compatibility rules and upgrade notes are in
 [COMPATIBILITY.md](COMPATIBILITY.md); what is left out is in [ROADMAP.md](ROADMAP.md).
 
+## Unreleased
+
+### Dependencies
+
+- opensearch-java 3.11.1 and cats-effect 3.7.2. The build uses sbt 2.1.4.
+
 ## 0.1.2
 
 Binary compatible with 0.1.0 and 0.1.1.

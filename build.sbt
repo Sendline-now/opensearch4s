@@ -1,7 +1,7 @@
 import Dependencies.Versions
 import com.typesafe.tools.mima.plugin.MimaKeys.mimaPreviousArtifacts
 
-lazy val binaryCompatibleWith = Set.empty[String]
+lazy val binaryCompatibleWith = Set("1.0.0")
 
 lazy val requiredJdk = 25
 
@@ -27,12 +27,20 @@ Global / onLoad := {
 
 lazy val olderJdk: Option[File] = sys.env.get("OPENSEARCH4S_TEST_JAVA_HOME").map(file)
 
+lazy val olderJdkRelease = olderJdk.fold(Int.MaxValue) { home =>
+  IO.readLines(home / "release").collectFirst { case line if line.startsWith("JAVA_VERSION=") => line.split('"')(1).takeWhile(_.isDigit).toInt }.getOrElse(17)
+}
+
+lazy val tooNewForOlderJdk = Map("Kyo" -> 25, "Ox" -> 21).filter { case (_, release) => release > olderJdkRelease }.keySet
+
 lazy val olderJdkSettings = olderJdk.toSeq.flatMap { home =>
   Seq(
     Test / fork          := true,
     Test / javaHome      := Some(home),
     Test / baseDirectory := (LocalRootProject / baseDirectory).value,
-    Test / testOptions += Tests.Filter(suite => !suite.startsWith("opensearch4s.runtime.kyo.") && !suite.endsWith(".KyoItSpec")),
+    Test / testOptions += Tests.Filter { suite =>
+      !tooNewForOlderJdk.exists(runtime => suite.contains(runtime) || suite.startsWith(s"opensearch4s.runtime.${runtime.toLowerCase}."))
+    },
   )
 }
 
@@ -54,7 +62,7 @@ lazy val commonSettings = olderJdkSettings ++ Seq(
   organizationHomepage   := Some(uri("https://oss.sendline.now/")),
   homepage               := Some(uri("https://oss.sendline.now/opensearch4s/")),
   description            := "OpenSearch client for Scala 3: typed indexes, queries and aggregations on any runtime",
-  version                := "1.0.0",
+  version                := "1.1.0",
   versionScheme          := Some("semver-spec"),
   scalaVersion           := Versions.scala3,
   parallelExecution      := true,
@@ -196,11 +204,21 @@ lazy val rapid = project
   )
   .dependsOn(core, testkit % "test->compile;test->test")
 
+lazy val ox = project
+  .in(file("runtime/ox"))
+  .settings(commonSettings)
+  .settings(
+    name                  := "opensearch4s-ox",
+    mimaPreviousArtifacts := Set.empty,
+    libraryDependencies ++= Dependencies.Ox.all,
+  )
+  .dependsOn(core, testkit % "test->compile;test->test")
+
 lazy val runtime = project
   .in(file("runtime"))
   .settings(commonSettings)
   .settings(unpublished)
-  .aggregate(cats, zio, kyo, rapid)
+  .aggregate(cats, zio, kyo, rapid, ox)
 
 lazy val docs = project
   .in(file("docs"))
@@ -214,7 +232,7 @@ lazy val docs = project
     scalacOptions ~= (_.filterNot(option => option == "-Werror" || option.startsWith("-W"))),
     libraryDependencies ++= Seq(Dependencies.Cats.catsEffect3, Dependencies.Json.circeGeneric, Dependencies.Json.jsoniterMacros),
   )
-  .dependsOn(cats, zio, kyo, rapid, circe, zioJson, aws, testkit)
+  .dependsOn(cats, zio, kyo, rapid, ox, circe, zioJson, aws, testkit)
 
 lazy val benchmarks = project
   .in(file("benchmarks"))
@@ -226,7 +244,7 @@ lazy val benchmarks = project
     Jmh / dependencyClasspath += Attributed.blank((Compile / packageBin).value),
     libraryDependencies ++= Dependencies.Benchmarks.all ++ Seq(Dependencies.Json.circeGeneric, Dependencies.Json.circeParser, Dependencies.Json.jsoniterMacros),
   )
-  .dependsOn(core, circe, zioJson, cats, zio, kyo, rapid)
+  .dependsOn(core, circe, zioJson, cats, zio, kyo, rapid, ox)
 
 lazy val it = project
   .in(file("it"))
@@ -249,7 +267,7 @@ lazy val it = project
       Dependencies.IntegrationTesting.testcontainers,
     ),
   )
-  .dependsOn(core % "test->test", benchmarks % "test->test", cats, zio, kyo, rapid)
+  .dependsOn(core % "test->test", benchmarks % "test->test", cats, zio, kyo, rapid, ox)
 
 lazy val root = project
   .in(file("."))

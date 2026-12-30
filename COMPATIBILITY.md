@@ -32,6 +32,7 @@ What the artifacts promise, and which versions of Scala, Java and OpenSearch are
 | --- | --- |
 | `opensearch4s-kyo` | JDK 25, because kyo publishes Java 25 class files |
 | `opensearch4s-rapid` | JDK 17. JDK 21 or newer is better: rapid then runs on virtual threads, and before that every request in flight holds a thread of a small pool |
+| `opensearch4s-ox` | JDK 21, because ox runs on virtual threads |
 | everything else | JDK 17 |
 
 CI runs the tests on JDK 17, 21 and 25. Building the repository needs JDK 25.

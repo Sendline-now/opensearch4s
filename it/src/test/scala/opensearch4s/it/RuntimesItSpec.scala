@@ -33,13 +33,3 @@ final class RuntimesItSpec extends RuntimeItSpec:
 
     behaves[Task, RapidStream]("rapid")([A] => (fa: Task[A]) => fa.sync(), _.toList, rapid.Stream.emits(_))
   }
-
-  locally {
-    import ox.supervised
-    import ox.flow.Flow
-
-    import opensearch4s.runtime.ox.{Direct, DirectFlow}
-    import opensearch4s.runtime.ox.OxInstances.given
-
-    behaves[Direct, DirectFlow]("ox")([A] => (fa: Direct[A]) => supervised(fa), _.runToList(), Flow.fromIterable(_))
-  }

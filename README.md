@@ -182,6 +182,7 @@ jsoniter-scala has no module because `opensearch4s-json` is built on its parser.
 | Guide | What it covers |
 | --- | --- |
 | [Getting started](docs/getting-started.md) | installing, the quick start on each runtime |
+| [Coming from elastic4s](docs/coming-from-elastic4s.md) | both side by side, the stored documents, what behaves differently |
 | [Connecting](docs/connecting.md) | nodes, authentication, TLS, AWS, timeouts, retries |
 | [Index definitions](docs/indexes.md) | fields and their mappings, objects and nested documents, settings, aliases |
 | [JSON codecs](docs/json.md) | derivation, field names, enums, codecs of your own, circe and zio-json |
@@ -247,9 +248,10 @@ fastest, by 0.05 to 0.08 ms a request.
 
 ## How it compares
 
-* **[elastic4s](https://github.com/Philippus/elastic4s)** covers far more of the API, supports Scala 2.12 and 2.13, and
-  is a client for Elasticsearch, which OpenSearch has been drifting away from since the fork. Its queries name fields
-  by string. `opensearch4s` covers less, only for OpenSearch and Scala 3, with typed fields and results.
+* **[elastic4s](https://github.com/Philippus/elastic4s)** covers far more of the API, supports Scala 2.13, and is a
+  client for Elasticsearch, which OpenSearch has been drifting away from since the fork. Its queries name fields by
+  string. `opensearch4s` covers less, only for OpenSearch and Scala 3, with typed fields and results. To move, see
+  [Coming from elastic4s](docs/coming-from-elastic4s.md).
 * **[opensearch-java](https://github.com/opensearch-project/opensearch-java)** is the official client and has every
   endpoint. It has builders and `CompletableFuture`s, and no Scala types.
 

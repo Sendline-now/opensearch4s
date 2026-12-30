@@ -8,6 +8,7 @@ search is defined in [Index definitions](indexes.md).
 | Guide | Read it when you want to |
 | --- | --- |
 | [Getting started](getting-started.md) | install the library, or use another runtime |
+| [Coming from elastic4s](coming-from-elastic4s.md) | move an OpenSearch project from `elastic4s`, an index at a time |
 | [Connecting](connecting.md) | connect to a cluster with authentication, TLS or AWS, set timeouts and retries |
 | [Index definitions](indexes.md) | describe an index, create it, change its mapping, swap it behind an alias |
 | [JSON codecs](json.md) | derive or write a codec, rename fields, use circe or zio-json |

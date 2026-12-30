@@ -131,7 +131,9 @@ private[opensearch4s] final class SearchQueryImpl[F[*], S[*], E, A, R](
   private def whole[T](answer: SearchAnswer[A, T]): SearchAnswer[A, T] = if answer.isPartial && !spec.allowPartial then throw answer.partialError else answer
 
   private def traverse[B](pick: Hit[A] => B)(using Streamable[S, B]): S[B] =
-    bridge.paged(F.delay(Traversal()))(traversal => F.suspend(release(traversal)))(traversal => F.suspend(F.map(next(traversal))(_.map(_.map(pick)))))
+    bridge.unfoldChunks(F.delay(Traversal()))((traversal, _) => F.suspend(release(traversal))) { traversal =>
+      F.suspend(F.map(next(traversal))(_.map(_.view.map(pick).toVector)))
+    }
 
   private def next(traversal: Traversal): F[Option[List[Hit[A]]]] =
     if traversal.isOver

@@ -8,15 +8,14 @@ What the artifacts promise, and which versions of Scala, Java and OpenSearch are
 * [Scala versions](#scala-versions)
 * [Java versions](#java-versions)
 * [OpenSearch versions](#opensearch-versions)
+* [Upgrading from 0.1.x to 1.0.0](#upgrading-from-01x-to-100)
 * [Release history](#release-history)
 
 ## What the artifacts promise
 
 * `versionScheme := "semver-spec"` describes the contract of published artifacts.
-* Binary compatibility is checked by [MiMa](https://github.com/lightbend/mima) on every CI build. `0.1.0` is the first
-  baseline.
-* While the library is on `0.x`, a minor release may break binary or source compatibility. Every break is listed here
-  with a migration section. From `1.0.0` onward, breaks wait for a major release.
+* Binary compatibility is checked by [MiMa](https://github.com/lightbend/mima) on every CI build. `1.0.0` is the
+  baseline. A break waits for the next major release.
 * `opensearch4s-kyo` sits outside that promise while Kyo is on a release candidate (`1.0.0-RC7`).
 
 ## Scala versions
@@ -44,8 +43,17 @@ CI runs the tests on JDK 17, 21 and 25. Building the repository needs JDK 25.
 * Request signing for AWS matches the test vectors that AWS publishes. The client has not been run against Amazon
   OpenSearch Service or Serverless yet, nor against a cluster of several nodes.
 
+## Upgrading from 0.1.x to 1.0.0
+
+Recompile. Code that calls the client needs no edit, and the imports of the instances are the same.
+
+* `opensearch4s.Effect` is now `bridge4s.AsyncEffect`, from the new dependency [bridge4s](https://github.com/Sendline-now/bridge4s). `fromFuture`
+  is `fromCompletableFuture`, and an instance of your own has more members to implement.
+* `StreamBridge.paged` is `unfoldChunks`, whose `release` also gets an `ExitCase`.
+
 ## Release history
 
+* `1.0.0` — the first stable release; the runtimes come from bridge4s.
 * `0.1.2` — ZIO 2.1.28; binary compatible with 0.1.0 and 0.1.1.
 * `0.1.1` — single requests answer sooner; binary compatible with 0.1.0.
 * `0.1.0` is the first release.

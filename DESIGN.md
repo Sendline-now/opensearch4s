@@ -192,7 +192,7 @@ compiles in a minute, so a value spliced into it would sooner or later be refuse
 
 ## One effect interface
 
-`Effect[F]` has the few operations the client uses, instead of a dependency on cats-effect in `core`. A runtime module
+`Effect[F]` is `bridge4s.AsyncEffect[F]`, so `core` does not depend on cats-effect. A runtime module
 gives its instance and a `StreamBridge`, and its users see `Task` or `IO`, never a wrapper.
 
 `Streamable[S, A]` exists for kyo, which needs a `Tag` of the element type where the type is known.

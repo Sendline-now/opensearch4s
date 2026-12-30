@@ -1,5 +1,5 @@
 package opensearch4s.runtime.kyo
 
-trait KyoInstances extends KyoEffectInstance, KyoBridgeInstance
+trait KyoInstances extends bridge4s.KyoInstances
 
 object KyoInstances extends KyoInstances

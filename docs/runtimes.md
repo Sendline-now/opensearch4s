@@ -62,9 +62,8 @@ kyo is on a release candidate, so `opensearch4s-kyo` may have to change between 
 
 ## A runtime of your own
 
-Two instances make a backend. `Effect[F]` is the effect: `fromFuture` has to cancel the future when the fiber is
-cancelled, and what a function given to `map` or `flatMap` throws has to become an error of the effect.
-`StreamBridge[F, S]` is the stream: `paged` acquires a resource, asks for pages until there is `None` and releases the
-resource however the stream ends; `foldChunks` reads a stream in chunks.
+The effect and the stream come from [bridge4s](https://github.com/Sendline-now/bridge4s).
+[Write the instances](https://github.com/Sendline-now/bridge4s/blob/main/docs/testing.md#write-an-instance) for your
+runtime, and add a function that opens and closes the client.
 
 `runtime/cats` is the shortest example. `RuntimeBehaviour`, in the tests of `testkit`, is the specification.

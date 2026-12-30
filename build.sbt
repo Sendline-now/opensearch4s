@@ -249,7 +249,7 @@ lazy val it = project
       Dependencies.IntegrationTesting.testcontainers,
     ),
   )
-  .dependsOn(core % "test->test", cats, zio, kyo, rapid)
+  .dependsOn(core % "test->test", benchmarks % "test->test", cats, zio, kyo, rapid)
 
 lazy val root = project
   .in(file("."))

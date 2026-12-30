@@ -25,7 +25,7 @@ object DocSnippets {
       |
       |""".stripMargin
 
-  private val OwnModel = Set("indexes", "getting-started", "json")
+  private val OwnModel = Set("indexes", "getting-started", "json", "coming-from-elastic4s")
 
   def generate(root: File, target: File): Seq[File] = {
     val guides = (root / "docs" * "*.md").get().filterNot(_.name == "README.md").sortBy(_.name)

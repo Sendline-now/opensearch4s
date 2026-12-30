@@ -48,7 +48,7 @@ private[opensearch4s] final class Dispatcher[F[*]](settings: ClientSettings, bac
       val index = pool.next()
       val node  = settings.nodes(index)
 
-      val exchanged = F.attempt(F.fromFuture(watched(backend.send(node, request, headersOf(node, request)))))
+      val exchanged = F.attempt(F.fromCompletableFuture(watched(backend.send(node, request, headersOf(node, request)))))
 
       F.flatMap(exchanged) {
         case Right(response) =>

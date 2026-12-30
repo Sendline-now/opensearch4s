@@ -1,5 +1,5 @@
 package opensearch4s.runtime.zio
 
-trait ZioInstances extends TaskToEffectInstance, TaskToBridgeInstance
+trait ZioInstances extends bridge4s.ZioStreamsInstances
 
 object ZioInstances extends ZioInstances

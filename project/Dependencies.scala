@@ -14,6 +14,8 @@ object Dependencies {
     val catsEffectTesting = "1.8.0"
     val fs2               = "3.16.0"
 
+    val bridge4s = "1.0.0"
+
     val zio = "2.1.28"
 
     val kyo = "1.0.0-RC7"
@@ -39,20 +41,28 @@ object Dependencies {
     val zioJson        = "dev.zio"                               %% "zio-json"              % Versions.zioJson
   }
 
+  object Bridge4s {
+    val core       = "now.sendline" %% "bridge4s-core"        % Versions.bridge4s
+    val fs2        = "now.sendline" %% "bridge4s-fs2"         % Versions.bridge4s
+    val zioStreams = "now.sendline" %% "bridge4s-zio-streams" % Versions.bridge4s
+    val kyo        = "now.sendline" %% "bridge4s-kyo"         % Versions.bridge4s
+    val rapid      = "now.sendline" %% "bridge4s-rapid"       % Versions.bridge4s
+  }
+
   object Cats {
     val catsEffect3        = "org.typelevel" %% "cats-effect"                   % Versions.catsEffect3
     val catsEffect3Kernel  = "org.typelevel" %% "cats-effect-kernel"            % Versions.catsEffect3
     val catsEffect3Testing = "org.typelevel" %% "cats-effect-testing-scalatest" % Versions.catsEffectTesting % Test
     val fs2Core            = "co.fs2"        %% "fs2-core"                      % Versions.fs2
 
-    val all: Seq[ModuleID] = Seq(catsEffect3Kernel, fs2Core, catsEffect3 % Test, catsEffect3Testing)
+    val all: Seq[ModuleID] = Seq(Bridge4s.fs2, catsEffect3Kernel, fs2Core, catsEffect3 % Test, catsEffect3Testing)
   }
 
   object Zio {
     val zio        = "dev.zio" %% "zio"         % Versions.zio
     val zioStreams = "dev.zio" %% "zio-streams" % Versions.zio
 
-    val all: Seq[ModuleID] = Seq(zio, zioStreams)
+    val all: Seq[ModuleID] = Seq(Bridge4s.zioStreams, zio, zioStreams)
   }
 
   object Kyo {
@@ -60,13 +70,13 @@ object Dependencies {
     val kyoData    = "io.getkyo" %% "kyo-data"    % Versions.kyo
     val kyoPrelude = "io.getkyo" %% "kyo-prelude" % Versions.kyo
 
-    val all: Seq[ModuleID] = Seq(kyoCore, kyoData, kyoPrelude).map(_.excludeAll(ExclusionRule("org.openjdk.jmh")))
+    val all: Seq[ModuleID] = Seq(Bridge4s.kyo, kyoCore, kyoData, kyoPrelude).map(_.excludeAll(ExclusionRule("org.openjdk.jmh")))
   }
 
   object Rapid {
     val rapidCore = "com.outr" %% "rapid-core" % Versions.rapid
 
-    val all: Seq[ModuleID] = Seq(rapidCore)
+    val all: Seq[ModuleID] = Seq(Bridge4s.rapid, rapidCore)
   }
 
   object Benchmarks {

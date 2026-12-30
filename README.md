@@ -258,9 +258,7 @@ fastest, by 0.05 to 0.08 ms a request.
 
 ## Adopters
 
-* [Sendline](https://sendline.now)
-
-Using opensearch4s in production? Open a pull request adding your company to this list.
+Using opensearch4s in production? Open a pull request adding your company here.
 
 ## Contributing
 

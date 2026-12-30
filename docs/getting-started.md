@@ -5,7 +5,7 @@
 Add the module of your runtime. It brings `opensearch4s-core` and `opensearch4s-json` with it:
 
 ```scala
-libraryDependencies += "now.sendline" %% "opensearch4s-zio" % "1.0.0" // or -cats, -kyo, -rapid
+libraryDependencies += "now.sendline" %% "opensearch4s-zio" % "1.1.0" // or -cats, -kyo, -rapid, -ox
 ```
 
 For a server to try it on:
@@ -33,10 +33,6 @@ object Notes extends Index[Note, Long]("notes", _.id):
 * `Index[Note, Long]("notes", _.id)` names the index and says which value is the document's `_id`.
 * Each `val` declares a field: how OpenSearch indexes it, and so what you can ask about it. See
   [Index definitions](indexes.md).
-
-Import names, as here, rather than `opensearch4s.*`. The wildcard also brings in the packages `opensearch4s.runtime.cats`, `zio`,
-`kyo` and `rapid`, which then hide the libraries of the same names: `import cats.effect.IO` no longer compiles, and has to
-be `import _root_.cats.effect.IO`.
 
 ## cats-effect
 
@@ -104,6 +100,25 @@ object RapidMain extends rapid.RapidApp:
         _     <- rapid.Task(println(found))
       yield ()
     }
+```
+
+## ox
+
+```scala
+object OxMain extends ox.OxApp.Simple:
+  import ox.Ox
+
+  import opensearch4s.ClientSettings
+  import opensearch4s.runtime.ox.OpenSearchClientResource
+
+  def run(using Ox): Unit =
+    val client = OpenSearchClientResource(ClientSettings.of("http://localhost:9200"))
+    val notes  = client.index(Notes)
+
+    val _ = notes.createIfAbsent
+    val _ = notes.save(Note(1, "buy milk", List("home")))
+    notes.refresh
+    println(notes.search(Notes.text.matches("milk")).documents)
 ```
 
 ## A document is not searchable at once

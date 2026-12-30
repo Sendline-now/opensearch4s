@@ -8,8 +8,8 @@
 # opensearch4s
 
 An `OpenSearch` client for `Scala 3`. An index is described once, next to its document, and queries, updates and
-aggregations built from that description are checked by the compiler. It works with `cats-effect`, `ZIO`, `Kyo` or
-`rapid`.
+aggregations built from that description are checked by the compiler. It works with `cats-effect`, `ZIO`, `Kyo`,
+`rapid` or `ox`.
 
 [![CI](https://github.com/sendline-now/opensearch4s/actions/workflows/ci.yml/badge.svg)](https://github.com/sendline-now/opensearch4s/actions/workflows/ci.yml)
 [![Maven Central](https://img.shields.io/maven-central/v/now.sendline/opensearch4s-core_3?color=blue)](https://central.sonatype.com/search?q=opensearch4s)
@@ -32,7 +32,7 @@ If opensearch4s saves you time, a ⭐ on GitHub helps other Scala developers fin
   `found.authors.buckets.head.aggs.oldest` is an `Option[Double]`. Nothing is cast or looked up by string.
 * **Straight from bytes.** A response is parsed once, from bytes into your case classes, with no JSON tree in between.
   See the [benchmarks](BENCHMARKS.md).
-* **Four runtimes, one API.** You get your runtime's own effect and stream types. Cancelling a fiber aborts the HTTP
+* **Five runtimes, one API.** You get your runtime's own effect and stream types. Cancelling a fiber aborts the HTTP
   request, and a stream that stops early gives its scroll back.
 * **Answers you can trust.** An answer that covers only some of the shards is an error unless you allow it. A bulk with
   a failed command is an error unless you ask for the details.
@@ -43,7 +43,7 @@ If opensearch4s saves you time, a ⭐ on GitHub helps other Scala developers fin
 ## Quick start
 
 ```scala
-libraryDependencies += "now.sendline" %% "opensearch4s-cats" % "1.0.0"
+libraryDependencies += "now.sendline" %% "opensearch4s-cats" % "1.1.0"
 ```
 
 Start a throwaway OpenSearch on `localhost:9200`:
@@ -161,6 +161,7 @@ More in [Testing](docs/testing.md).
 | `opensearch4s-zio` | `zio.Task` | `zio.stream.ZStream` | `opensearch4s.runtime.zio.ZioInstances.given` |
 | `opensearch4s-kyo` | `A < (Async & Abort[Throwable])` | `kyo.Stream` | `opensearch4s.runtime.kyo.KyoInstances.given` |
 | `opensearch4s-rapid` | `rapid.Task` | `rapid.Stream` | `opensearch4s.runtime.rapid.RapidInstances.given` |
+| `opensearch4s-ox` | `Direct[A]`, which is `Ox ?=> A` | `ox.flow.Flow` | `opensearch4s.runtime.ox.OxInstances.given` |
 
 See [Runtimes](docs/runtimes.md).
 
@@ -192,7 +193,7 @@ jsoniter-scala has no module because `opensearch4s-json` is built on its parser.
 | [Aggregations](docs/aggregations.md) | metrics, buckets, nested documents, raw ones |
 | [Errors](docs/errors.md) | `OpenSearchError` and when each case is raised |
 | [Testing](docs/testing.md) | `FakeBackend` |
-| [Runtimes](docs/runtimes.md) | the four backends, cancellation, writing one of your own |
+| [Runtimes](docs/runtimes.md) | the five runtimes, cancellation, writing one of your own |
 
 Every Scala block in this README and in the guides is compiled by the build. Other documents:
 [CHANGELOG.md](CHANGELOG.md), [COMPATIBILITY.md](COMPATIBILITY.md), [DESIGN.md](DESIGN.md),
@@ -201,22 +202,22 @@ Every Scala block in this README and in the guides is compiled by the build. Oth
 ## Modules
 
 ```scala
-"now.sendline" %% "opensearch4s-<module>" % "1.0.0"
+"now.sendline" %% "opensearch4s-<module>" % "1.1.0"
 ```
 
 | Module | Notes |
 | --- | --- |
 | `opensearch4s-json` | `JsonCodec` and its derivation, on `jsoniter-scala-core` |
 | `opensearch4s-core` | the client, index definitions, queries, updates, aggregations |
-| `opensearch4s-cats`, `-zio`, `-kyo`, `-rapid` | the runtimes |
+| `opensearch4s-cats`, `-zio`, `-kyo`, `-rapid`, `-ox` | the runtimes |
 | `opensearch4s-circe`, `opensearch4s-zio-json` | use the codecs your models already have |
 | `opensearch4s-aws` | request signing for Amazon OpenSearch Service and Serverless, with no AWS SDK |
 | `opensearch4s-testkit` | `FakeBackend` |
 
 **OpenSearch.** The integration suite runs against OpenSearch 2.19 and 3.10.
 
-**Java.** The class files target Java 17. `opensearch4s-kyo` needs JDK 25, because kyo does. `opensearch4s-rapid` works on
-17, but there every request in flight holds a thread of a small pool; from JDK 21 it uses virtual threads.
+**Java.** The class files target Java 17. `opensearch4s-kyo` needs JDK 25, because kyo does, and `opensearch4s-ox`
+needs 21. `opensearch4s-rapid` works on 17, but there every request in flight holds a thread of a small pool; from JDK 21 it uses virtual threads.
 
 ## Compatibility
 
